@@ -6,7 +6,7 @@ from django.conf import settings
 from django.conf.urls.static import static
 from newsletter.views import (RecipientListView, RecipientCreateView, RecipientDetailView, RecipientUpdateView,
                               RecipientDeleteView, SendMailer, MailerListView, MailerDetailView, MailerCreateView,
-                              MailerDeleteView, MailerUpdateView, UserListView)
+                              MailerDeleteView, MailerUpdateView, UserListView, MainPageView)
 from newsletter.views import MessageListView, MessageCreateView, MessageDetailView, MessageDeleteView, MessageUpdateView
 
 app_name = NewappConfig.name
@@ -34,6 +34,7 @@ urlpatterns = [
     path('update_mailer/<int:pk>/', MailerUpdateView.as_view(), name='update_mailer'),
 
     path('process_users/', UserListView.as_view(), name='process_users'),
+    path('main/', MainPageView.as_view(), name='main')
 ]
 
 if settings.DEBUG:

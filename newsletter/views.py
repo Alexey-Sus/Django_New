@@ -6,7 +6,7 @@ from django.core.mail import send_mail
 from django.http import HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.urls import reverse_lazy
-from django.views.generic import ListView, CreateView, DetailView, UpdateView, DeleteView
+from django.views.generic import ListView, CreateView, DetailView, UpdateView, DeleteView, TemplateView
 from django.views.generic.edit import FormMixin
 from users.models import User
 
@@ -267,3 +267,13 @@ class UserListView(ListView):
     template_name = 'process_users.html'
     context_object_name = 'users'
 
+class MainPageView(TemplateView):
+    template_name = 'newsletter/main.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        mailers = Mailer.objects.all()
+        context['total_mailers'] = mailers.count()
+        context['active_mailers'] = mailers.filter(status='launched').count()
+        context['unique_recipients'] = Recipient.objects.values('email').distinct().count()
+        return context
